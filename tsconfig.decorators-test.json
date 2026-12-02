@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "tests/decorators",
+    "outDir": ".test-dist/decorators",
+    "types": ["node"],
+    "declaration": false,
+    "declarationMap": false,
+    "sourceMap": false
+  },
+  "include": ["tests/decorators/**/*.ts"],
+  "exclude": ["dist", "node_modules"]
+}

@@ -2,7 +2,7 @@
 
 Object-oriented HTTP framework for TypeScript, with controllers, decorators, DTOs, and multi-runtime support.
 
-> **Project status:** Nova is experimental and under active design. The public API shown below represents the target developer experience and is not implemented yet.
+> **Project status:** Nova is experimental and under active design. Controllers and HTTP decorators are available; automatic DTO binding and validation remain planned.
 
 ## Vision
 
@@ -10,19 +10,38 @@ Nova aims to provide a familiar, strongly typed, object-oriented developer exper
 
 For developers building their first back end, Nova is a way to be **organized from day one**: controllers and DTOs are how you structure an API, not a prerequisite you need to know beforehand. Tutorials in Portuguese start from zero and end with the API running on a public URL.
 
-The target API is intentionally controller-first:
+The API is intentionally controller-first. Register controller instances explicitly with the Router:
 
 ```ts
-@Controller('/users')
-export class UserController extends Controller {
-  @Post('/')
-  async create(
-    payload: CreateUserRequest,
-  ): Promise<ApiResponse<CreateUserResponse>> {
-    return this.created(...)
+import {
+  ApiController,
+  Controller,
+  Post,
+  Router,
+  registerControllers,
+  type ApiResponse,
+  type RequestContext,
+} from "nova";
+
+type CreateUserRequest = { name: string };
+type User = { id: number; name: string };
+
+@ApiController("/users")
+class UserController extends Controller {
+  @Post()
+  create(request: RequestContext<CreateUserRequest>): ApiResponse<User> {
+    if (!request.body) {
+      return this.notFound();
+    }
+
+    return this.created({ id: 1, name: request.body.name });
   }
 }
+
+const router = registerControllers(new Router(), new UserController());
 ```
+
+Use standard TypeScript decorators (without `experimentalDecorators`). Controller instances are supplied at bootstrap; inherited methods, automatic discovery, DI containers and DTO validation are not supported by this phase.
 
 Application code should not need to work directly with Node.js `IncomingMessage`, `ServerResponse`, Bun server primitives, request streams, or manual response serialization.
 

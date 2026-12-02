@@ -73,7 +73,7 @@ Expected capabilities:
 - Central error handling
 - Body limits and malformed request handling
 
-## Phase 5 — Controllers
+## Phase 5 — Controllers ✅
 
 Introduce the object-oriented application model.
 
@@ -91,28 +91,16 @@ Reach the initial target developer experience.
 
 Expected capabilities:
 
-- `@Controller()`
+- `@ApiController()`
 - `@Get()`
 - `@Post()`
 - `@Put()`
 - `@Patch()`
 - `@Delete()`
 - Decorator metadata translated into route definitions
-- Controller discovery and registration strategy
+- Explicit controller instance registration (`registerControllers`)
 
-Target API:
-
-```ts
-@Controller('/users')
-export class UserController extends Controller {
-  @Post('/')
-  async create(
-    payload: CreateUserRequest,
-  ): Promise<ApiResponse<CreateUserResponse>> {
-    return this.created(...)
-  }
-}
-```
+Phase 6 keeps `RequestContext<T>` in action signatures. Direct DTO parameters and runtime validation are deferred to Phase 7.
 
 ## Phase 7 — DTO binding and validation
 
