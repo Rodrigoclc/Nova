@@ -10,13 +10,19 @@ type UserResponse = {
   name: string;
 };
 
-const handler: RequestHandler<CreateUserBody, UserResponse> = (request) => ({
-  statusCode: 201,
-  body: {
-    id: 1,
-    name: request.body.name,
-  },
-});
+const handler: RequestHandler<CreateUserBody, UserResponse> = (request) => {
+  if (!request.body) {
+    throw new Error("Expected a request body.");
+  }
+
+  return {
+    statusCode: 201,
+    body: {
+      id: 1,
+      name: request.body.name,
+    },
+  };
+};
 
 const router = new Router();
 
